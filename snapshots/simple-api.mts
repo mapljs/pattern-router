@@ -36,32 +36,34 @@ export default (req: Request) => {
             return isHead ? "" : "GET /very/deeply/nested/route/hello/there";
           }
           break;
-      }
-      {
-        let match = match0.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return isHead ? "" : "GET /user/lookup/username/:username";
-          } else if (match[4] === "") {
-            return isHead ? "" : "GET /user/lookup/email/:email";
-          } else if (match[6] === "") {
-            return isHead ? "" : "GET /event/:event";
-          } else if (match[7] === "") {
-            return isHead ? "" : "GET /event/:event/comments";
-          } else if (match[9] === "") {
-            return isHead ? "" : "GET /map/:location/events";
-          } else if (match[11] === "") {
-            return isHead ? "" : "GET /static/:file+";
+        default: {
+          let match = match0.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return isHead ? "" : "GET /user/lookup/username/:username";
+            } else if (match[4] === "") {
+              return isHead ? "" : "GET /user/lookup/email/:email";
+            } else if (match[6] === "") {
+              return isHead ? "" : "GET /event/:event";
+            } else if (match[7] === "") {
+              return isHead ? "" : "GET /event/:event/comments";
+            } else if (match[9] === "") {
+              return isHead ? "" : "GET /map/:location/events";
+            } else if (match[11] === "") {
+              return isHead ? "" : "GET /static/:file+";
+            }
           }
         }
       }
       break;
     case "POST":
-      {
-        let match = match1.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return "POST /event/:event/comment";
+      switch (path) {
+        default: {
+          let match = match1.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return "POST /event/:event/comment";
+            }
           }
         }
       }

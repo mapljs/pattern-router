@@ -46,13 +46,11 @@ export let CODE = '',
    * @internal
    */
   tree_compile_to_code = (tree: Tree<string>): void => {
-    if (tree[0].size > 0) {
-      CODE += `switch(${PATH_ID}){`;
-      tree[0].forEach(static_route_compile_to_case_code);
-      CODE += '}';
-    }
+    CODE += `switch(${PATH_ID}){`;
 
-    if (tree.length === 2) {
+    tree[0].size > 0 && tree[0].forEach(static_route_compile_to_case_code);
+
+    if (tree.length > 1) {
       const handlers: string[] = [],
         offsets = [1],
         regexp = node_compile_to_regexp(tree[1]!, handlers, offsets);
@@ -63,7 +61,7 @@ export let CODE = '',
 
         DECLS += `,${regexp_ids}=/^${regexp}$/`;
         // handle first case
-        CODE += `{let ${RESULT_ID}=${regexp_ids}.exec(${PATH_ID});if(${RESULT_ID}!==null){${prefix + offsets[0]}]===""){${handlers[0]}}`;
+        CODE += `default:{let ${RESULT_ID}=${regexp_ids}.exec(${PATH_ID});if(${RESULT_ID}!==null){${prefix + offsets[0]}]===""){${handlers[0]}}`;
 
         if (handlers.length > 1) {
           prefix = 'else ' + prefix;
@@ -74,6 +72,8 @@ export let CODE = '',
         CODE += '}}';
       }
     }
+
+    CODE += '}';
   },
   router_compile_to_code = (
     router: Router<string>,

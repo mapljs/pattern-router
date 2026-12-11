@@ -8,13 +8,15 @@ export default (req: Request) => {
       isHead = true;
     }
     case "GET":
-      {
-        let match = match0.exec(path);
-        if (match !== null) {
-          if (match[1] === "") {
-            return isHead ? "" : "GET /users/admin/*";
-          } else if (match[2] === "") {
-            return isHead ? "" : "GET /users/([0-9]+)?";
+      switch (path) {
+        default: {
+          let match = match0.exec(path);
+          if (match !== null) {
+            if (match[1] === "") {
+              return isHead ? "" : "GET /users/admin/*";
+            } else if (match[2] === "") {
+              return isHead ? "" : "GET /users/([0-9]+)?";
+            }
           }
         }
       }

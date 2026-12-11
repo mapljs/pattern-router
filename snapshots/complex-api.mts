@@ -48,58 +48,58 @@ export default (req: Request) => {
             return isHead ? "" : "GET /status";
           }
           break;
-      }
-      {
-        let match = match0.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return isHead ? "" : "GET /user/:user";
-          } else if (match[3] === "") {
-            return isHead ? "" : "GET /user/:user/notifications";
-          } else if (match[5] === "") {
-            return isHead ? "" : "GET /user/:user/invites/:invite";
-          } else if (match[7] === "") {
-            return isHead ? "" : "GET /org/:org";
-          } else if (match[8] === "") {
-            return isHead ? "" : "GET /org/:org/members";
-          } else if (match[9] === "") {
-            return isHead ? "" : "GET /org/:org/roles";
-          } else if (match[10] === "") {
-            return isHead ? "" : "GET /org/:org/domains";
-          } else if (match[12] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project";
-          } else if (match[13] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project/members";
-          } else if (match[14] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project/activity";
-          } else if (match[15] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project/tasks";
-          } else if (match[16] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project/tasks/time-entries";
-          } else if (match[17] === "") {
-            return isHead ? "" : "GET /org/:org/projects/:project/tasks/attachments";
-          } else if (match[18] === "") {
-            return isHead ? "" : "GET /org/:org/tasks";
-          } else if (match[20] === "") {
-            return isHead ? "" : "GET /org/:org/tasks/:task";
-          } else if (match[21] === "") {
-            return isHead ? "" : "GET /org/:org/tasks/:task/comments";
-          } else if (match[22] === "") {
-            return isHead ? "" : "GET /org/:org/billing/plans";
-          } else if (match[23] === "") {
-            return isHead ? "" : "GET /org/:org/billing/payment-methods";
-          } else if (match[24] === "") {
-            return isHead ? "" : "GET /org/:org/billing/subscription";
-          } else if (match[25] === "") {
-            return isHead ? "" : "GET /org/:org/billing/invoices";
-          } else if (match[27] === "") {
-            return isHead ? "" : "GET /org/:org/billing/invoices/:invoice";
-          } else if (match[28] === "") {
-            return isHead ? "" : "GET /org/:org/api-keys";
-          } else if (match[29] === "") {
-            return isHead ? "" : "GET /org/:org/webhooks";
-          } else if (match[31] === "") {
-            return isHead ? "" : "GET /files/:file+";
+        default: {
+          let match = match0.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return isHead ? "" : "GET /user/:user";
+            } else if (match[3] === "") {
+              return isHead ? "" : "GET /user/:user/notifications";
+            } else if (match[5] === "") {
+              return isHead ? "" : "GET /user/:user/invites/:invite";
+            } else if (match[7] === "") {
+              return isHead ? "" : "GET /org/:org";
+            } else if (match[8] === "") {
+              return isHead ? "" : "GET /org/:org/members";
+            } else if (match[9] === "") {
+              return isHead ? "" : "GET /org/:org/roles";
+            } else if (match[10] === "") {
+              return isHead ? "" : "GET /org/:org/domains";
+            } else if (match[12] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project";
+            } else if (match[13] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project/members";
+            } else if (match[14] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project/activity";
+            } else if (match[15] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project/tasks";
+            } else if (match[16] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project/tasks/time-entries";
+            } else if (match[17] === "") {
+              return isHead ? "" : "GET /org/:org/projects/:project/tasks/attachments";
+            } else if (match[18] === "") {
+              return isHead ? "" : "GET /org/:org/tasks";
+            } else if (match[20] === "") {
+              return isHead ? "" : "GET /org/:org/tasks/:task";
+            } else if (match[21] === "") {
+              return isHead ? "" : "GET /org/:org/tasks/:task/comments";
+            } else if (match[22] === "") {
+              return isHead ? "" : "GET /org/:org/billing/plans";
+            } else if (match[23] === "") {
+              return isHead ? "" : "GET /org/:org/billing/payment-methods";
+            } else if (match[24] === "") {
+              return isHead ? "" : "GET /org/:org/billing/subscription";
+            } else if (match[25] === "") {
+              return isHead ? "" : "GET /org/:org/billing/invoices";
+            } else if (match[27] === "") {
+              return isHead ? "" : "GET /org/:org/billing/invoices/:invoice";
+            } else if (match[28] === "") {
+              return isHead ? "" : "GET /org/:org/api-keys";
+            } else if (match[29] === "") {
+              return isHead ? "" : "GET /org/:org/webhooks";
+            } else if (match[31] === "") {
+              return isHead ? "" : "GET /files/:file+";
+            }
           }
         }
       }
@@ -161,62 +161,62 @@ export default (req: Request) => {
             return "POST /files/upload";
           }
           break;
-      }
-      {
-        let match = match1.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return "POST /user/notifications/read/:notification?";
-          } else if (match[4] === "") {
-            return "POST /user/:user";
-          } else if (match[5] === "") {
-            return "POST /user/:user/invites";
-          } else if (match[7] === "") {
-            return "POST /user/:user/invites/:invite/accept";
-          } else if (match[8] === "") {
-            return "POST /user/:user/invites/:invite/resend";
-          } else if (match[10] === "") {
-            return "POST /org/:org/members";
-          } else if (match[12] === "") {
-            return "POST /org/:org/members/:member";
-          } else if (match[13] === "") {
-            return "POST /org/:org/roles";
-          } else if (match[15] === "") {
-            return "POST /org/:org/roles/:role";
-          } else if (match[16] === "") {
-            return "POST /org/:org/domains";
-          } else if (match[18] === "") {
-            return "POST /org/:org/domains/:domain";
-          } else if (match[19] === "") {
-            return "POST /org/:org/projects";
-          } else if (match[21] === "") {
-            return "POST /org/:org/projects/:project/members";
-          } else if (match[22] === "") {
-            return "POST /org/:org/projects/:project/tasks";
-          } else if (match[23] === "") {
-            return "POST /org/:org/projects/:project/tasks/time-entries";
-          } else if (match[24] === "") {
-            return "POST /org/:org/projects/:project/tasks/tags";
-          } else if (match[25] === "") {
-            return "POST /org/:org/projects/:project/tasks/attachments";
-          } else if (match[27] === "") {
-            return "POST /org/:org/tasks/:task/assign";
-          } else if (match[28] === "") {
-            return "POST /org/:org/tasks/:task/status";
-          } else if (match[29] === "") {
-            return "POST /org/:org/tasks/:task/comments";
-          } else if (match[30] === "") {
-            return "POST /org/:org/billing/subscription";
-          } else if (match[31] === "") {
-            return "POST /org/:org/billing/subscription/cancel";
-          } else if (match[33] === "") {
-            return "POST /org/:org/billing/invoices/:invoice";
-          } else if (match[34] === "") {
-            return "POST /org/:org/billing/payment-methods";
-          } else if (match[35] === "") {
-            return "POST /org/:org/api-keys";
-          } else if (match[36] === "") {
-            return "POST /org/:org/webhooks";
+        default: {
+          let match = match1.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return "POST /user/notifications/read/:notification?";
+            } else if (match[4] === "") {
+              return "POST /user/:user";
+            } else if (match[5] === "") {
+              return "POST /user/:user/invites";
+            } else if (match[7] === "") {
+              return "POST /user/:user/invites/:invite/accept";
+            } else if (match[8] === "") {
+              return "POST /user/:user/invites/:invite/resend";
+            } else if (match[10] === "") {
+              return "POST /org/:org/members";
+            } else if (match[12] === "") {
+              return "POST /org/:org/members/:member";
+            } else if (match[13] === "") {
+              return "POST /org/:org/roles";
+            } else if (match[15] === "") {
+              return "POST /org/:org/roles/:role";
+            } else if (match[16] === "") {
+              return "POST /org/:org/domains";
+            } else if (match[18] === "") {
+              return "POST /org/:org/domains/:domain";
+            } else if (match[19] === "") {
+              return "POST /org/:org/projects";
+            } else if (match[21] === "") {
+              return "POST /org/:org/projects/:project/members";
+            } else if (match[22] === "") {
+              return "POST /org/:org/projects/:project/tasks";
+            } else if (match[23] === "") {
+              return "POST /org/:org/projects/:project/tasks/time-entries";
+            } else if (match[24] === "") {
+              return "POST /org/:org/projects/:project/tasks/tags";
+            } else if (match[25] === "") {
+              return "POST /org/:org/projects/:project/tasks/attachments";
+            } else if (match[27] === "") {
+              return "POST /org/:org/tasks/:task/assign";
+            } else if (match[28] === "") {
+              return "POST /org/:org/tasks/:task/status";
+            } else if (match[29] === "") {
+              return "POST /org/:org/tasks/:task/comments";
+            } else if (match[30] === "") {
+              return "POST /org/:org/billing/subscription";
+            } else if (match[31] === "") {
+              return "POST /org/:org/billing/subscription/cancel";
+            } else if (match[33] === "") {
+              return "POST /org/:org/billing/invoices/:invoice";
+            } else if (match[34] === "") {
+              return "POST /org/:org/billing/payment-methods";
+            } else if (match[35] === "") {
+              return "POST /org/:org/api-keys";
+            } else if (match[36] === "") {
+              return "POST /org/:org/webhooks";
+            }
           }
         }
       }
@@ -228,60 +228,64 @@ export default (req: Request) => {
             return "PATCH /user/me/preferences";
           }
           break;
-      }
-      {
-        let match = match2.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return "PATCH /org/:org";
-          } else if (match[4] === "") {
-            return "PATCH /org/:org/projects/:project";
-          } else if (match[6] === "") {
-            return "PATCH /org/:org/tasks/:task";
-          } else if (match[8] === "") {
-            return "PATCH /org/:org/webhooks/:hook";
+        default: {
+          let match = match2.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return "PATCH /org/:org";
+            } else if (match[4] === "") {
+              return "PATCH /org/:org/projects/:project";
+            } else if (match[6] === "") {
+              return "PATCH /org/:org/tasks/:task";
+            } else if (match[8] === "") {
+              return "PATCH /org/:org/webhooks/:hook";
+            }
           }
         }
       }
       break;
     case "DELETE":
-      {
-        let match = match3.exec(path);
-        if (match !== null) {
-          if (match[2] === "") {
-            return "DELETE /user/me/sessions/:session";
-          } else if (match[4] === "") {
-            return "DELETE /org/:org";
-          } else if (match[6] === "") {
-            return "DELETE /org/:org/projects/:project";
-          } else if (match[8] === "") {
-            return "DELETE /org/:org/projects/:project/tasks/time-entries/:entry";
-          } else if (match[9] === "") {
-            return "DELETE /org/:org/projects/:project/tasks/tags";
-          } else if (match[11] === "") {
-            return "DELETE /org/:org/projects/:project/tasks/fields/:field";
-          } else if (match[13] === "") {
-            return "DELETE /org/:org/tasks/:task";
-          } else if (match[15] === "") {
-            return "DELETE /org/:org/billing/payment-methods/:method";
-          } else if (match[17] === "") {
-            return "DELETE /org/:org/api-keys/:key";
-          } else if (match[19] === "") {
-            return "DELETE /org/:org/webhooks/:hook";
-          } else if (match[21] === "") {
-            return "DELETE /files/:file+";
+      switch (path) {
+        default: {
+          let match = match3.exec(path);
+          if (match !== null) {
+            if (match[2] === "") {
+              return "DELETE /user/me/sessions/:session";
+            } else if (match[4] === "") {
+              return "DELETE /org/:org";
+            } else if (match[6] === "") {
+              return "DELETE /org/:org/projects/:project";
+            } else if (match[8] === "") {
+              return "DELETE /org/:org/projects/:project/tasks/time-entries/:entry";
+            } else if (match[9] === "") {
+              return "DELETE /org/:org/projects/:project/tasks/tags";
+            } else if (match[11] === "") {
+              return "DELETE /org/:org/projects/:project/tasks/fields/:field";
+            } else if (match[13] === "") {
+              return "DELETE /org/:org/tasks/:task";
+            } else if (match[15] === "") {
+              return "DELETE /org/:org/billing/payment-methods/:method";
+            } else if (match[17] === "") {
+              return "DELETE /org/:org/api-keys/:key";
+            } else if (match[19] === "") {
+              return "DELETE /org/:org/webhooks/:hook";
+            } else if (match[21] === "") {
+              return "DELETE /files/:file+";
+            }
           }
         }
       }
       break;
     case "PUT":
-      {
-        let match = match4.exec(path);
-        if (match !== null) {
-          if (match[4] === "") {
-            return "PUT /org/:org/projects/:project/tasks/fields/:field";
-          } else if (match[6] === "") {
-            return "PUT /org/:org/billing/payment-methods/:method";
+      switch (path) {
+        default: {
+          let match = match4.exec(path);
+          if (match !== null) {
+            if (match[4] === "") {
+              return "PUT /org/:org/projects/:project/tasks/fields/:field";
+            } else if (match[6] === "") {
+              return "PUT /org/:org/billing/payment-methods/:method";
+            }
           }
         }
       }
